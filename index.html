@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        body {
+            background-color: #ffe6e6; /* Light pink background */
+            display: flex; /* Helps center everything */
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full screen height */
+            margin: 0;
+            font-family: Arial, sans-serif;
+            flex-direction: column;
+        }
+        .container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        /* Box for the Home Page Sticker */
+        .sticker-box {
+            width: 250px; 
+            margin-bottom: 20px;
+        }
+
+        /* --- CSS FOR CENTERING --- */
+        .slideshow-container {
+            width: 100%;
+            max-width: 300px; 
+            height: 300px;    
+            margin: 0 auto 20px auto; 
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-sticker {
+            display: none; 
+            width: 100%;
+            margin: 0 auto;
+        }
+        /* ------------------------ */
+
+        h1 {
+            color: #d63384; /* Dark pink text */
+            font-size: 3rem;
+            margin: 10px 0;
+        }
+        
+        .love-text {
+            color: #d63384;
+            font-size: 2.5rem;
+            font-weight: bold; 
+        }
+
+        button {
+            font-size: 1.5rem;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px; /* Rounded corners */
+            cursor: pointer;
+        }
+        #yesBtn {
+            background-color: #28a745; /* Green color */
+            color: white;
+        }
+        #noBtn {
+            background-color: #dc3545; /* Red color */
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="questionScreen">
+        
+        <div class="sticker-box">
+            <div class="tenor-gif-embed" data-postid="20024947" data-share-method="host" data-aspect-ratio="1.10727" data-width="100%"><a href="https://tenor.com/view/laphie-gif-20024947">Laphie Sticker</a>from <a href="https://tenor.com/search/laphie-stickers">Laphie Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+        </div>
+        
+        <h1>Will you be my Valentine? 🌹</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="container" id="successScreen" style="display: none;">
+        
+        <div class="slideshow-container">
+            <div class="success-sticker">
+                <div class="tenor-gif-embed" data-postid="15739559390318719326" data-share-method="host" data-aspect-ratio="1.0641" data-width="100%"><a href="https://tenor.com/view/heart-gif-15739559390318719326">Heart Sticker</a>from <a href="https://tenor.com/search/heart-stickers">Heart Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <div class="success-sticker">
+                <div class="tenor-gif-embed" data-postid="12010115032357972470" data-share-method="host" data-aspect-ratio="1.376" data-width="100%"><a href="https://tenor.com/view/yelynn-yelynn-hun-hun-yelynn-hun-yelynn-om-om-yelynn-om-gif-12010115032357972470">Yelynn Yelynn Hun Hun Sticker</a>from <a href="https://tenor.com/search/yelynn-stickers">Yelynn Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <div class="success-sticker">
+                <div class="tenor-gif-embed" data-postid="13903975651894975234" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/goma-x-peach-mochi-cute-gif-13903975651894975234">Goma X Peach Mochi Meme</a>from <a href="https://tenor.com/search/goma+x+peach-memes">Goma X Peach Memes</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <div class="success-sticker">
+                <div class="tenor-gif-embed" data-postid="2073275963562890658" data-share-method="host" data-aspect-ratio="1.06667" data-width="100%"><a href="https://tenor.com/view/vanm02-gif-2073275963562890658">Vanm02 Sticker</a>from <a href="https://tenor.com/search/vanm02-stickers">Vanm02 Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+        </div>
+
+        <p class="love-text">Thank You for Choosing me<br>I love You<br>❤️‍🔥</p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionScreen = document.getElementById('questionScreen');
+        const successScreen = document.getElementById('successScreen');
+        const stickers = document.querySelectorAll('.success-sticker');
+
+        // 1. Move No Button
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // 2. Stickers Slideshow Logic
+        function startSlideshow() {
+            let currentSticker = 0;
+            stickers[0].style.display = 'block';
+            setInterval(() => {
+                stickers[currentSticker].style.display = 'none';
+                currentSticker = (currentSticker + 1) % stickers.length;
+                stickers[currentSticker].style.display = 'block';
+            }, 2000); 
+        }
+
+        // 3. Send Email Automatically (AJAX)
+        // This function sends the data to FormSubmit in the background
+        function sendEmail() {
+            // CHANGE YOUR EMAIL HERE -----------------------------------------
+            const myEmail = "suvomoy50@gmail.com"; 
+            // ----------------------------------------------------------------
+            
+            const endpoint = "https://formsubmit.co/ajax/" + myEmail;
+
+            fetch(endpoint, {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: "She said YES! ❤️",
+                    date: new Date().toString()
+                })
+            })
+            .then(response => response.json())
+            .then(data => console.log("Email Sent Successfully!", data))
+            .catch(error => console.log("Error sending email", error));
+        }
+
+        // 4. Handle Yes Click
+        yesBtn.addEventListener('click', () => {
+            questionScreen.style.display = 'none';
+            successScreen.style.display = 'block';
+            
+            startSlideshow();
+            sendEmail(); // This triggers the silent email
+        });
+    </script>
+
+</body>
+</html>
